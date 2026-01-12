@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BirthdayFlix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== LANDING (NETFLIX SIGN-IN FEEL) ========== -->
+<section id="landing" class="landing">
+  <div class="landing-overlay">
+    <h1 class="netflix-logo">NETFLIX</h1>
+    <p class="landing-text">A special story awaits.</p>
+    <button class="ready-btn" onclick="goToProfiles()">Are you ready?</button>
+  </div>
+</section>
+
+<!-- ========== PROFILES ========== -->
+<section id="profiles" class="profiles hidden">
+  <h1>Who's Watching?</h1>
+  <div class="profile-row">
+    <div class="profile-card" onclick="selectProfile('you')">🎂<span>You</span></div>
+    <div class="profile-card" onclick="selectProfile('us')">💫<span>Us</span></div>
+    <div class="profile-card" onclick="selectProfile('memories')">📼<span>Memories</span></div>
+  </div>
+</section>
+
+<!-- ========== APP ========== -->
+<section id="app" class="hidden">
+
+  <nav class="navbar">
+    <span class="logo">NETFLIX</span>
+    <button onclick="backToProfiles()">Profiles</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Birthday Special</h1>
+      <p>A series made just for you.</p>
+      <button class="play" onclick="playMusic()">▶ Play</button>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section class="episodes">
+    <h3>Episodes</h3>
+    <div class="row">
+      <div class="card" onclick="openEpisode('ep1')">Episode 1</div>
+      <div class="card" onclick="openEpisode('ep2')">Episode 2</div>
+      <div class="card" onclick="openEpisode('ep3')">Episode 3</div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ========== EPISODE MODAL ========== -->
+<div class="modal" id="episodeModal">
+  <div class="modal-box">
+
+    <!-- YOU -->
+    <div class="episode-content profile-you" id="ep1">
+      <h2>The Day You Were Born</h2>
+      <p>The universe didn’t announce it.</p>
+      <p>It simply shifted.</p>
+    </div>
+
+    <div class="episode-content profile-you" id="ep2">
+      <h2>Still Becoming</h2>
+      <p>You are not behind.</p>
+      <p>You are unfolding.</p>
+    </div>
+
+    <div class="episode-content profile-you" id="ep3">
+      <h2>Today</h2>
+      <p>This isn’t just a birthday.</p>
+      <p>It’s a checkpoint.</p>
+    </div>
+
+    <!-- US -->
+    <div class="episode-content profile-us" id="ep1">
+      <h2>Somewhere Between Us</h2>
+      <p>It wasn’t planned.</p>
+      <p>That’s why it mattered.</p>
+    </div>
+
+    <div class="episode-content profile-us" id="ep2">
+      <h2>Unsaid Things</h2>
+      <p>Some moments live quietly.</p>
+    </div>
+
+    <!-- MEMORIES -->
+    <div class="episode-content profile-memories" id="ep1">
+      <h2>Old Photos</h2>
+      <p>Nothing really disappears.</p>
+    </div>
+    <div class="episode-content profile-memories" id="ep2">
+      <h2>Videos</h2>
+      <p>Rewind. Play. Pause. Repeat.</p>
+    </div>
+    
+
+    <button onclick="closeEpisode()">Close</button>
+  </div>
+</div>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
